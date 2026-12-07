@@ -1,7 +1,7 @@
 :root {
   --ink: #1c2822;
   --ink-soft: #46534c;
-  --muted: #66736b;
+  --muted: #5c6961;
   --paper: #f4efe4;
   --card: #fffdf8;
   --field: #f8f3e9;
@@ -320,7 +320,7 @@ main.wrap {
 }
 
 .cover-edition {
-  color: rgba(251, 247, 237, 0.62);
+  color: rgba(251, 247, 237, 0.82);
 }
 
 .cover-main {
@@ -401,7 +401,7 @@ main.wrap {
 
 .note-signature {
   margin-top: 0.8rem;
-  color: rgba(251, 247, 237, 0.72);
+  color: rgba(251, 247, 237, 0.9);
   font-family: var(--serif);
   font-size: 1rem;
 }
@@ -421,7 +421,7 @@ main.wrap {
 
 .start-sub {
   margin-top: 0.3rem;
-  color: rgba(251, 247, 237, 0.62);
+  color: rgba(251, 247, 237, 0.82);
   font-size: 0.82rem;
   line-height: 1.45;
 }

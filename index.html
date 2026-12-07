@@ -5,8 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Welcome Handbook | Editable house-sitting template</title>
   <meta name="description" content="A print-friendly, editable house-sitting handbook for contacts, Wi-Fi, alarms, pets, plants, trash day, and emergencies.">
+  <meta name="author" content="Asdale Dynamics, LLC">
+  <meta name="theme-color" content="#123c2e">
   <link rel="stylesheet" href="assets/styles.css">
   <link rel="stylesheet" href="assets/print.css" media="print">
+  <noscript>
+    <style>
+      .js-only { display: none !important; }
+    </style>
+  </noscript>
   <script src="assets/handbook.js" defer></script>
 </head>
 <body>
@@ -21,19 +28,27 @@
           <p class="brand-note">House-sitting notes, in one calm place</p>
         </div>
       </div>
-      <div class="header-actions">
+      <div class="header-actions js-only">
         <button class="button button-primary" id="print-button" type="button">Print handbook</button>
         <button class="button button-quiet" id="reset-button" type="button">Restore sample</button>
       </div>
     </div>
   </header>
 
-  <div class="editing-bar no-print">
+  <div class="editing-bar js-only no-print">
     <div class="wrap editing-inner">
-      <p class="editing-hint">Click any note to edit. Changes save automatically on this device.</p>
+      <p class="editing-hint">Click or tap any note to edit. Changes save automatically on this device.</p>
       <p class="save-status" id="save-status" role="status" aria-live="polite">Sample handbook ready.</p>
     </div>
   </div>
+
+  <noscript>
+    <div class="editing-bar no-print">
+      <div class="wrap editing-inner">
+        <p class="editing-hint">Editing needs JavaScript. The handbook still opens and prints normally; use your browser's Print command.</p>
+      </div>
+    </div>
+  </noscript>
 
   <nav class="section-nav no-print" aria-label="Handbook sections">
     <div class="wrap">
@@ -147,7 +162,7 @@
           </div>
           <div class="callout">
             <h3>Who to call first</h3>
-            <p class="editable" data-field="contacts-first" contenteditable="true" aria-label="Edit escalation instructions" spellcheck="true">For urgent house or pet issues, call Riley at (555) 014-0192. If there is no answer, call Sam at (555) 014-0177. Routine questions can wait for a text.</p>
+            <p class="editable" data-field="contacts-first" contenteditable="true" aria-label="Edit escalation instructions" spellcheck="true">For fire, a gas smell, or a medical emergency, call 911 first. For urgent house or pet issues, call Riley at (555) 014-0192. If there is no answer, call Sam at (555) 014-0177. Routine questions can wait for a text.</p>
           </div>
         </section>
 
@@ -403,7 +418,7 @@
 
       <footer class="handbook-end">
         <p class="end-mark">The Welcome Handbook</p>
-        <p class="end-credit">A free template by Asdale Dynamics, LLC. Sample details are fictional.</p>
+        <p class="end-credit">A free template by Asdale Dynamics, LLC.</p>
       </footer>
     </article>
   </main>

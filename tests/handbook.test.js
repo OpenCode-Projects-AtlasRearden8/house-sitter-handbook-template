@@ -119,7 +119,7 @@ test("every page has unique ids and working local links", () => {
 
       assert.ok(href.length > 0, `${page} has an empty href`);
       const localPath = href.split("#")[0];
-      const target = path.resolve(root, localPath);
+      const target = path.resolve(root, localPath).replace(/\\/g, "/");
       assert.ok(
         target.startsWith(normalizedRoot),
         `${page} links outside the project: ${href}`,
@@ -166,6 +166,28 @@ test("the editable handbook covers every required topic", () => {
     );
   }
 
+  const sectionPrefixes = {
+    contacts: "contact",
+    wifi: "wifi",
+    alarms: "alarm",
+    pets: "pets",
+    plants: "plants",
+    trash: "trash",
+    emergencies: "emergency",
+    quirks: "quirks",
+  };
+
+  for (const [section, prefix] of Object.entries(sectionPrefixes)) {
+    const sectionMarkup = html.match(
+      new RegExp(`<section id="${section}"[\\s\\S]*?</section>`),
+    );
+    assert.ok(sectionMarkup, `${section} section markup is missing`);
+    assert.ok(
+      sectionMarkup[0].includes(`data-field="${prefix}`),
+      `${section} has no editable field`,
+    );
+  }
+
   const editableTags = html.match(/<[^>]*contenteditable="true"[^>]*>/g) || [];
   assert.equal(editableTags.length, fields.length);
 
@@ -184,11 +206,33 @@ test("the sample handbook is read-only and complete", () => {
   assert.doesNotMatch(html, /data-field=/);
   assert.doesNotMatch(html, /handbook\.js/);
   assert.match(html, /sample uses fictional people, pets, and contact details/i);
+  assert.match(html, /Sample details are fictional/);
+});
+
+test("the editable copy does not keep sample-only warnings", () => {
+  const html = read("index.html");
+  assert.doesNotMatch(html, /Sample details are fictional/);
+  assert.match(html, /A free template by Asdale Dynamics, LLC\./);
+});
+
+test("the editable page degrades gracefully without JavaScript", () => {
+  const html = read("index.html");
+  const styles = read("assets/styles.css");
+
+  assert.match(html, /<noscript>/);
+  assert.match(html, /\.js-only \{ display: none !important; \}/);
+  assert.match(html, /class="header-actions js-only"/);
+  assert.match(html, /class="editing-bar js-only no-print"/);
+  assert.match(html, /Editing needs JavaScript/);
+  assert.match(html, /meta name="author" content="Asdale Dynamics, LLC"/);
+  assert.match(styles, /:focus-visible/);
+  assert.match(styles, /prefers-reduced-motion/);
 });
 
 test("the print stylesheet exists and hides screen-only controls", () => {
   const printCss = read("assets/print.css");
   assert.match(printCss, /@page\s*\{/);
+  assert.match(printCss, /size:\s*letter/);
   assert.match(printCss, /@media print\s*\{/);
 
   const printBlock = printCss.slice(printCss.indexOf("@media print"));
@@ -267,7 +311,7 @@ test("the license and README carry the required credit", () => {
   assert.match(readme, /Copyright \(c\) 2026 Asdale Dynamics, LLC/);
 
   const pkg = JSON.parse(read("package.json"));
-  assert.equal(pkg.scripts.test, "node --test");
+  assert.equal(pkg.scripts.test, "node --test tests/");
   assert.equal(pkg.license, "MIT");
   assert.equal(pkg.author, "Asdale Dynamics, LLC");
   assert.deepEqual(pkg.dependencies || {}, {});
