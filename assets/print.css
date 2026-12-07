@@ -1,0 +1,245 @@
+@page {
+  size: letter;
+  margin: 0.55in;
+}
+
+@media print {
+  :root {
+    --ink: #000;
+    --ink-soft: #000;
+    --muted: #333;
+    --line: #999;
+    --field: #fff;
+    --green: #000;
+    --green-deep: #000;
+    --amber: #333;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+    color: #000;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .no-print,
+  .skip-link,
+  .screen-header,
+  .editing-bar,
+  .section-nav,
+  .screen-footer {
+    display: none !important;
+  }
+
+  .wrap {
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  main.wrap {
+    padding: 0;
+  }
+
+  .handbook {
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .cover {
+    padding: 0 0 16pt;
+    border-bottom: 2pt solid #000;
+    background: #fff !important;
+    color: #000 !important;
+    break-after: page;
+  }
+
+  .cover::before,
+  .cover::after {
+    display: none;
+  }
+
+  .cover-top {
+    padding-bottom: 8pt;
+    border-bottom: 1pt solid #999;
+  }
+
+  .cover-kicker,
+  .cover-edition,
+  .cover-meta dt,
+  .note-label,
+  .start-heading .note-label,
+  .start-sub {
+    color: #333 !important;
+  }
+
+  .cover-title {
+    max-width: none;
+    color: #000;
+    font-size: 34pt;
+    line-height: 1;
+  }
+
+  .cover-lede,
+  .cover-meta dd,
+  .cover-note .note-text,
+  .cover-note .note-signature,
+  .start-list .editable {
+    color: #000 !important;
+  }
+
+  .cover-meta {
+    border-top: 1pt solid #999;
+  }
+
+  .cover-note {
+    border: 1pt solid #999;
+    background: #fff;
+    backdrop-filter: none;
+  }
+
+  .start-here {
+    grid-template-columns: 1fr;
+    gap: 8pt;
+    border-top: 1pt solid #999;
+  }
+
+  .start-list li {
+    border: 1pt solid #999;
+    background: #fff;
+  }
+
+  .start-time {
+    color: #333;
+  }
+
+  .editable,
+  .start-list .editable {
+    background: transparent !important;
+    box-shadow: none !important;
+    color: #000 !important;
+    outline: 0 !important;
+  }
+
+  .handbook-body {
+    gap: 16pt;
+    padding: 0;
+  }
+
+  .section {
+    scroll-margin-top: 0;
+  }
+
+  .section + .section {
+    padding-top: 14pt;
+    border-top: 1pt solid #999;
+  }
+
+  .section h2 {
+    color: #000;
+    font-size: 20pt;
+  }
+
+  .section-kicker,
+  .section-number {
+    color: #333;
+  }
+
+  .section-intro {
+    color: #000;
+  }
+
+  .contact-grid,
+  .card-grid,
+  .pet-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 8pt;
+  }
+
+  .contact-card,
+  .info-card,
+  .pet-card,
+  .callout,
+  .fact,
+  .schedule-row,
+  .emergency-row,
+  .checklist li,
+  .closing-note {
+    border: 1pt solid #999;
+    background: #fff !important;
+    break-inside: avoid;
+  }
+
+  .callout,
+  .callout-warm,
+  .callout-alert {
+    border-left: 3pt solid #000;
+    border-radius: 0;
+  }
+
+  .contact-card h3,
+  .info-card h3,
+  .pet-card h3,
+  .callout h3,
+  .closing-signature,
+  .end-mark,
+  .end-credit,
+  .pet-label,
+  .plant-list li,
+  .contact-lines,
+  .info-card p,
+  .info-card li,
+  .callout p,
+  .fact dd,
+  .schedule-row dd,
+  .emergency-row dd,
+  .pet-card p:last-child,
+  .checklist li,
+  .closing-note p {
+    color: #000;
+    background: transparent;
+  }
+
+  .fact dt,
+  .schedule-row dt,
+  .emergency-row dt {
+    color: #333;
+  }
+
+  .emergency-row dt {
+    color: #000;
+  }
+
+  .plant-list li::before {
+    background: #000;
+  }
+
+  .checklist li::before {
+    border-color: #000;
+  }
+
+  .handbook-end {
+    margin-top: 12pt;
+    border-top: 1pt solid #999;
+    background: #fff;
+  }
+
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}
